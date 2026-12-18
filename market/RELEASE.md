@@ -14,12 +14,12 @@ npm pack
 
 在「数据库管理」表单中用合成 SQLite 草稿验证「测试连接」：有效文件返回只读检查成功；不存在或损坏的文件返回对应类别；测试后确认没有保存新连接。远程连接另验证环境变量未设置、证书不匹配和错误认证的提示，以及密码输入为掩码、已保存密码不回传、留空保留、替换和移除旧凭据、失败的配置写入不会留下可见记录。确认纯查看页面和模型工具结果中不含密码值。在 Web 对话输入 `@db:`，检查「数据库管理」分组、键盘选择和 `@db:合成连接别名` 的发送内容。用中文别名 `本地合成数据库` 核对中文可保存、可选择，且 `@db:本地合成数据库` 原样发送。确认仅选中时不发起数据库操作，原生文件和会话提及仍可用。
 
-验证包中有宿主和浏览器入口、三个引擎使用的运行时模块、SQLite Worker、补丁、图标、中英文详情和许可证。正式发布前，用打包结果在 DSH `0.3.0-rc.3` 的独立测试配置中试装：检查左侧主导航的「数据库管理」入口能打开独立管理页，切换语言后名称同步，并确认插件组件的「配置」入口仍可用。用表单保存一条合成 SQLite 连接并重新打开核对，然后在工具中检查连通、列出表、执行只读查询。要验证生产环境的 MySQL/PostgreSQL，请分别检查 TLS 与数据库最小权限账号下的真实连接。
+验证包中有宿主和浏览器入口、三个引擎使用的运行时模块、SQLite Worker、补丁、图标、中英文详情和许可证。正式发布前，用打包结果在 DSH `0.3.0-rc.3` 的独立测试配置中试装：检查左侧主导航的「数据库管理」入口和右侧栏入口列表中的同名入口都能打开管理页，切换语言后名称同步，并确认插件组件的「配置」入口仍可用。用表单保存一条合成 SQLite 连接并重新打开核对，然后在工具中检查连通、列出表、执行只读查询。要验证生产环境的 MySQL/PostgreSQL，请分别检查 TLS 与数据库最小权限账号下的真实连接。
 
 不改动当前 DSH profile 的宿主冒烟测试（真实 Cordis / DSH 工具注册与执行组件，不含界面渲染）：
 
 ```sh
-npm install --ignore-scripts --no-package-lock --no-save --prefix .verify-dsh-rc3 @deepseek-ai/cordis@4.2.1 @deepseek-ai/dsh-tools@0.3.0-rc.3 @deepseek-ai/dsh-tool-registry-native@0.3.0-rc.3 ./mazewei-dsh-sql-0.3.0.tgz
+npm install --ignore-scripts --no-package-lock --no-save --prefix .verify-dsh-rc3 @deepseek-ai/cordis@4.2.1 @deepseek-ai/dsh-tools@0.3.0-rc.3 @deepseek-ai/dsh-tool-registry-native@0.3.0-rc.3 ./mazewei7956-dsh-sql-0.3.1.tgz
 node market/verify-host.mjs
 ```
 
@@ -32,7 +32,7 @@ node market/verify-host.mjs
 npm whoami
 npm publish --access public --dry-run
 npm publish --access public
-npm view @mazewei7956/dsh-sql@0.3.0 version repository.url
+npm view @mazewei7956/dsh-sql@0.3.1 version repository.url
 ```
 
 ## 3. 提交市场目录

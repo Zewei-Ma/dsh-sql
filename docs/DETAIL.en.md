@@ -4,7 +4,7 @@ Check database connectivity, inspect tables and columns, and run parameterized q
 
 ## Getting started
 
-In the main navigation on the left, select **Database management** beside its database icon to open the full management page, then select **Add connection**. The component’s **Configure** view in the plugin details provides the same connection manager. An alias may start with a Chinese character or another letter, followed by up to 47 more letters, digits, underscores or hyphens; for example, `本地MySQL数据库`. For SQLite, enter the absolute path to an existing database on the DSH host. For MySQL/PostgreSQL, enter the host, username, and database name, with an optional password.
+Select **Database management** beside its database icon in the main navigation on the left, or choose the same entry in the right sidebar’s list, to open the management page. Then select **Add connection**. The component’s **Configure** view in the plugin details provides the same connection manager. An alias may start with a Chinese character or another letter, followed by up to 47 more letters, digits, underscores or hyphens; for example, `本地MySQL数据库`. For SQLite, enter the absolute path to an existing database on the DSH host. For MySQL/PostgreSQL, enter the host, username, and database name, with an optional password.
 
 In the Web composer, type `@` and pick `inventory` from **Database management** at the top of the list, then ask “List the tables on this connection.” Type `@db:inv` to filter by alias. Picking a connection inserts a reference without running SQL; saving settings does not verify connectivity.
 

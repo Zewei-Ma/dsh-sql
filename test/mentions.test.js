@@ -28,7 +28,8 @@ function mount(fetch, language = 'zh', available = true) {
     assert.equal(id, manifest.name);
     factory(() => ({})).apply({
       locale: { register: (_ns, id, dictionary) => { dictionaries[id] = dictionary; }, bind: () => key => dictionaries[language][key] },
-      slots: { inject: (slot) => slots.push(slot) },
+      sidebarRightTabs: { register: () => () => {} },
+      slots: { inject: slot => { slots.push(slot); return () => {}; } },
       effect,
       inject(keys, setup) {
         assert.deepEqual(Array.from(keys), ['inputTriggers']);
@@ -122,5 +123,5 @@ test('quoted and drilled file mentions are untouched; cancelled and denied reque
   assert.equal(calls, 2);
   const withoutRegistry = mount(() => assert.fail('unexpected request'), 'en', false);
   assert.equal(withoutRegistry.sources.size, 0);
-  assert.deepEqual(withoutRegistry.slots, ['sidebar.panellist', 'main', 'plugins.row.config']);
+  assert.deepEqual(withoutRegistry.slots, ['sidebar.panellist', 'main', 'plugins.row.config', 'sidebar.right.pane.tab']);
 });

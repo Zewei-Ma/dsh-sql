@@ -1,6 +1,6 @@
 {
   "name": "@mazewei7956/dsh-sql",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Query SQLite, MySQL, and PostgreSQL from DeepSeek Harness, with read-only defaults and approval-gated writes.",
   "type": "module",
   "license": "MIT",
@@ -13,7 +13,7 @@
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {
       "platform": "web", "immediately": true,
-      "inject": ["@deepseek-ai/dsh-client-ui-sidebar", "@deepseek-ai/dsh-client-ui-plugin-manager", "@deepseek-ai/dsh-client-locale", "@deepseek-ai/dsh-client-ui-input-trigger"]
+      "inject": ["@deepseek-ai/dsh-client-ui-sidebar", "@deepseek-ai/dsh-client-ui-plugin-manager", "@deepseek-ai/dsh-client-locale", "@deepseek-ai/dsh-client-ui-input-trigger", "@deepseek-ai/dsh-client-ui-sidebar-right"]
     }
   },
   "files": ["lib/*.js", "cordis.patch.yml", "icon.svg", "locale/*.json", "docs/DETAIL*.md"],

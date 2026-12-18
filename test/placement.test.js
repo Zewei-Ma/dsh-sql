@@ -13,8 +13,14 @@ function mount({ language = 'zh', triggers = false } = {}) {
   const registrations = [];
   const injections = [];
   const cleanups = [];
+  const rightTabs = [];
   const state = { language };
   const triggerRegistry = { registerSource: () => () => {} };
+  const sidebarRightTabs = { register(definition) {
+    const registration = { definition, disposed: false };
+    rightTabs.push(registration);
+    return () => { registration.disposed = true; };
+  } };
   const effect = callback => {
     const cleanup = callback();
     if (typeof cleanup === 'function') cleanups.push(cleanup);
@@ -35,6 +41,7 @@ function mount({ language = 'zh', triggers = false } = {}) {
         subscribe: () => () => {},
         getSnapshot: () => ({ active: state.language }),
       },
+      sidebarRightTabs,
       slots: {
         inject(name, callback) { injections.push(name); return callback(); },
         register(definition, component) {
@@ -48,7 +55,7 @@ function mount({ language = 'zh', triggers = false } = {}) {
     });
   } } } });
   return {
-    state, dictionaries, registrations, injections, plugin,
+    state, dictionaries, registrations, injections, plugin, rightTabs,
     registration: name => registrations.find(registration => registration.definition.name === name),
     dispose: () => cleanups.reverse().forEach(cleanup => cleanup()),
   };
@@ -68,7 +75,7 @@ test('database management uses the public sidebar panel list and opens its match
     assert.equal(typeof navigation.definition.label, 'function');
     assert.equal(typeof navigation.component, 'function');
     assert.equal(typeof main.component, 'function');
-    assert.deepEqual(Array.from(mounted.injections), ['sidebar.panellist', 'main', 'plugins.row.config']);
+    assert.deepEqual(Array.from(mounted.injections), ['sidebar.panellist', 'main', 'plugins.row.config', 'sidebar.right.pane.tab']);
     assert.ok(mounted.injections.includes('sidebar.panellist'));
     assert.ok(manifest.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-sidebar'));
     assert.equal(artifact.includes('createPortal'), false, 'no placement hack remains');
@@ -132,3 +139,53 @@ test('global database management page and plugin detail render under their regis
     mounted.dispose();
   }
 });
+
+test('database management contributes a right-sidebar guide entry and its matching keyed tab body', () => {
+  const mounted = mount({ triggers: true });
+  try {
+    const [tab] = mounted.rightTabs;
+    assert.equal(mounted.rightTabs.length, 1);
+    assert.equal(tab.definition.id, '@mazewei7956/dsh-sql');
+    assert.equal(tab.definition.kind, 'mazewei-database');
+    assert.equal(tab.definition.priority, 'extension');
+    assert.equal(tab.definition.title(), '数据库管理');
+    const [guide] = tab.definition.guide;
+    assert.equal(guide.id, 'manage');
+    assert.equal(guide.order, 35);
+    assert.equal(guide.title(), '数据库管理');
+    assert.equal(guide.description(), '管理 Maze SQL 可以访问的数据库。');
+    assert.equal(typeof guide.icon, 'function', 'the guide uses the same database glyph as the left navigation');
+    assert.equal(guide.icon({ size: 22 }).props.width, 22);
+    const body = mounted.registration('sidebar.right.pane.tab');
+    assert.ok(body, 'the body registers in the public right-sidebar tab slot');
+    assert.equal(body.definition.key, tab.definition.id, 'the guide kind resolves to the matching registered body');
+    assert.equal(typeof body.component, 'function');
+    const wrapper = body.component();
+    assert.equal(wrapper.type.name, 'ManagementPage');
+    assert.equal(wrapper.props.compact, true);
+    const tree = wrapper.type(wrapper.props);
+    assert.ok(tree.props.className.includes('maze-sql-right-page'), 'the right-sidebar body uses compact padding');
+    assert.ok(tree.props.className.includes('maze-sql-page'), 'the right-sidebar body keeps the shared scrollable page surface');
+    assert.equal(tree.children[1].props['aria-labelledby'], 'maze-sidebar-title', 'the page title remains the accessible label');
+    mounted.state.language = 'en';
+    assert.equal(guide.title(), 'Database management');
+    assert.equal(guide.description(), 'Choose which databases Maze SQL can access.');
+    assert.equal(tab.definition.title(), 'Database management');
+    assert.equal(guide.icon({ size: 26 }).props.className, undefined);
+    assert.equal(guide.icon({ size: 26, className: 'maze-guide-glyph' }).props.className, 'maze-guide-glyph');
+    mounted.dispose();
+    assert.equal(tab.disposed, true, 'the right tab registration is disposed with the plugin');
+  } finally {
+    mounted.dispose();
+  }
+});
+
+test('client dependency includes the right-sidebar registry', () => {
+  assert.ok(manifest.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-sidebar-right'));
+  assert.ok(mountedInjections().includes('sidebarRightTabs'));
+});
+
+function mountedInjections() {
+  const mounted = mount({ triggers: true });
+  try { return mounted.plugin.inject; } finally { mounted.dispose(); }
+}

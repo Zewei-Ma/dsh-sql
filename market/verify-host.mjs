@@ -18,7 +18,7 @@ const [{ Context }, { ToolsService }, registry, plugin] = await Promise.all([
 const packageRoot = new URL('../', pathToFileURL(resolve('@mazewei7956/dsh-sql')));
 const manifest = JSON.parse(await readFile(new URL('package.json', packageRoot), 'utf8'));
 const patch = await readFile(new URL(manifest.dsh.bundle.patch, packageRoot), 'utf8');
-assert.match(patch, /id: mazewei-sql\s+name: '@mazewei\/dsh-sql'/);
+assert.ok(patch.includes(`id: mazewei-sql\n      name: '${manifest.name}'`), 'bundle patch selects the packaged plugin identity');
 const icon = await readFile(resolve('@mazewei7956/dsh-sql/icon'), 'utf8');
 assert.match(icon, /<svg\b[^>]*viewBox="0 0 36 36"/);
 for (const locale of ['en', 'zh']) {
