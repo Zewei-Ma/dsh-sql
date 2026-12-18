@@ -1,0 +1,8 @@
+node_modules/
+.npm-cache/
+.verify-dsh-rc3/
+.maze-sql-test-*/
+*.tgz
+*.zip
+.env
+*.sqlite*

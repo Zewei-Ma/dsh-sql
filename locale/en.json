@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Maze SQL",
+    "description": "Query SQLite, MySQL, and PostgreSQL from DSH. Set up named connections in plugin settings. Reads are the default; writes require opt-in and approval.",
+    "detail": "docs/DETAIL.en.md"
+  }
+}

@@ -1,0 +1,6 @@
+url: https://github.com/Zewei-Ma/dsh-sql
+name: Zewei-Ma/dsh-sql
+category: tools
+description:
+  en: A visual connection manager, chat mentions, and tools for SQLite, MySQL, and PostgreSQL, with read-only defaults and approval-gated writes.
+  zh: 在 DSH 中可视化管理 SQLite、MySQL 和 PostgreSQL 连接，并在对话中用 @ 引用；默认只读，写入须逐次审批。

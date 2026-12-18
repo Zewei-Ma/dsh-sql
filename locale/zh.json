@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Maze SQL 数据库工具",
+    "description": "在 DSH 中查询 SQLite、MySQL、PostgreSQL。在插件配置里添加命名连接；默认只读，写入须显式开启并逐次审批。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

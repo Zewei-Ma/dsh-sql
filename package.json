@@ -1,0 +1,28 @@
+{
+  "name": "@mazewei/dsh-sql",
+  "version": "0.3.0",
+  "description": "Query SQLite, MySQL, and PostgreSQL from DeepSeek Harness, with read-only defaults and approval-gated writes.",
+  "type": "module",
+  "license": "MIT",
+  "author": "mazewei",
+  "repository": { "type": "git", "url": "git+https://github.com/Zewei-Ma/dsh-sql.git" },
+  "engines": { "node": "^22.16.0 || >=24", "dsh": "^0.3.0-rc.3" },
+  "publishConfig": { "access": "public" },
+  "exports": { ".": "./lib/index.js", "./client": "./lib/client.js", "./icon": "./icon.svg", "./locale/*.json": "./locale/*.json" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web", "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-sidebar", "@deepseek-ai/dsh-client-ui-plugin-manager", "@deepseek-ai/dsh-client-locale", "@deepseek-ai/dsh-client-ui-input-trigger"]
+    }
+  },
+  "files": ["lib/*.js", "cordis.patch.yml", "icon.svg", "locale/*.json", "docs/DETAIL*.md"],
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "sql", "sqlite", "mysql", "postgresql"],
+  "scripts": { "test": "node --experimental-test-isolation=none --test \"test/*.test.js\"", "prepublishOnly": "npm test" },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.20.1",
+    "mysql2": "^3.27.0",
+    "pg": "^8.23.1",
+    "pg-cursor": "^2.22.1"
+  }
+}

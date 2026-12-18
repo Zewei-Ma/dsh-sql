@@ -1,0 +1,4 @@
+- insert:
+    - id: mazewei-sql
+      name: '@mazewei/dsh-sql'
+      config: {}
