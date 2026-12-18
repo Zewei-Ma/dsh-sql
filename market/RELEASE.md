@@ -32,7 +32,7 @@ node market/verify-host.mjs
 npm whoami
 npm publish --access public --dry-run
 npm publish --access public
-npm view @mazewei/dsh-sql@0.3.0 version repository.url
+npm view @mazewei7956/dsh-sql@0.3.0 version repository.url
 ```
 
 ## 3. 提交市场目录

@@ -122,7 +122,7 @@ test('global database management page and plugin detail render under their regis
 
     const config = mounted.registration('plugins.row.config');
     assert.ok(config);
-    assert.equal(config.definition.key, '@mazewei/dsh-sql#mazewei-sql');
+    assert.equal(config.definition.key, '@mazewei7956/dsh-sql#mazewei-sql');
     assert.equal(config.component({ view: 'summary' }), '管理 Maze SQL 可以访问的数据库。');
     const configured = config.component({ view: 'configure' });
     assert.equal(configured.type, 'section');

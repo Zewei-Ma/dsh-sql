@@ -1,5 +1,5 @@
 {
-  "name": "@mazewei/dsh-sql",
+  "name": "@mazewei7956/dsh-sql",
   "version": "0.3.0",
   "description": "Query SQLite, MySQL, and PostgreSQL from DeepSeek Harness, with read-only defaults and approval-gated writes.",
   "type": "module",

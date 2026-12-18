@@ -12,17 +12,17 @@ const resolve = createRequire(new URL('package.json', staging)).resolve;
 const load = name => import(pathToFileURL(resolve(name)).href);
 const [{ Context }, { ToolsService }, registry, plugin] = await Promise.all([
   load('@deepseek-ai/cordis'), load('@deepseek-ai/dsh-tools'),
-  load('@deepseek-ai/dsh-tool-registry-native'), load('@mazewei/dsh-sql'),
+  load('@deepseek-ai/dsh-tool-registry-native'), load('@mazewei7956/dsh-sql'),
 ]);
 
-const packageRoot = new URL('../', pathToFileURL(resolve('@mazewei/dsh-sql')));
+const packageRoot = new URL('../', pathToFileURL(resolve('@mazewei7956/dsh-sql')));
 const manifest = JSON.parse(await readFile(new URL('package.json', packageRoot), 'utf8'));
 const patch = await readFile(new URL(manifest.dsh.bundle.patch, packageRoot), 'utf8');
 assert.match(patch, /id: mazewei-sql\s+name: '@mazewei\/dsh-sql'/);
-const icon = await readFile(resolve('@mazewei/dsh-sql/icon'), 'utf8');
+const icon = await readFile(resolve('@mazewei7956/dsh-sql/icon'), 'utf8');
 assert.match(icon, /<svg\b[^>]*viewBox="0 0 36 36"/);
 for (const locale of ['en', 'zh']) {
-  const { meta } = JSON.parse(await readFile(resolve(`@mazewei/dsh-sql/locale/${locale}.json`), 'utf8'));
+  const { meta } = JSON.parse(await readFile(resolve(`@mazewei7956/dsh-sql/locale/${locale}.json`), 'utf8'));
   assert.ok(meta.title && meta.description && meta.detail);
   assert.match(await readFile(new URL(meta.detail, packageRoot), 'utf8'), /^# /);
 }
